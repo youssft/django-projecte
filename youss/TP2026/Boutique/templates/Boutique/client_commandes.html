@@ -1,0 +1,23 @@
+{% extends 'Boutique/base.html' %}
+{% block content %}
+<h2>Historique de :{{ client.nom|upper }} </h2>
+<p> Localite : {{ client.localite}} | Solde :{{ client.compte }} HD</p>
+<hr>
+{% for com in commandes %}
+<div style = "background-color: #9f9f9f;padding: 10px;margin-bottom: 10px; border-left: 5px solid blue;">
+    <h4>Commande r{{ com.ncom }} - Date:{{ com.datecom | date:"d/m/Y"}}</h4>
+    <ul>
+        {% for ligne in com.lignes.all %}
+            <li>{{ ligne.produit.libelle}}(x{{ ligne.qcom }})</li>
+
+        {{ com.total_articles}}
+            
+            {% endfor %}
+    </ul>
+</div>
+ {% empty %}
+    <p>ce client n'a pas encore passe de commande.</p>
+ {% endfor %}
+
+ <a href="{% url 'clients' %}">← Retour à la liste des clients</a>
+{% endblock %}

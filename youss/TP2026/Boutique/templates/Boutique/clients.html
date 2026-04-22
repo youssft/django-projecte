@@ -1,0 +1,52 @@
+{% extends 'Boutique/base.html' %}
+{% block content %}
+<h2>Liste des Clients</h2>
+
+<!-- Search Bar -->
+<form method="GET">
+  <input 
+    type="text" 
+    name="q" 
+    value="{{ query }}" 
+    placeholder="Rechercher un client..."
+    style="padding:8px; width:300px; border:1px solid #ccc; border-radius:4px;"
+  >
+  <button type="submit" style="padding:8px 15px; background:#333; color:white; border:none; border-radius:4px; cursor:pointer;">
+    🔍 Rechercher
+  </button>
+  {% if query %}
+    <a href="{% url 'clients' %}" style="padding:8px; color:red;">✖ Effacer</a>
+  {% endif %}
+</form>
+
+<br>
+
+
+
+{% if query %}
+  <p>Résultats pour : <strong>{{ query }}</strong> ({{ clients|length }} trouvé(s))</p>
+{% endif %}
+
+
+<a href="{% url 'ajouter_client' %}" style="background: green; color: white; padding: 10px; text-decoration: none;">+ Ajouter Client</a>
+<br><br>
+<table border="1" width="100%">
+  <tr>
+    <th>Nom</th><th>Ville</th><th>Commandes</th><th>Actions</th>
+  </tr>
+  {% for c in clients %}
+  <tr>
+    <td>{{ c.nom }}</td>
+    <td>{{ c.localite }}</td>
+    <td>
+      <a href="{% url 'client_commandes' c.ncli %}">{{ c.nom|upper }}</a>
+    </td>
+    <td>
+      <a href="{% url 'update' 0 c.ncli '0' %}">✏️ Modifier 2</a> |
+      <a href="{% url 'delete' 0 c.ncli '0' %}" style="color: red;">🗑️ Supprimer 2 </a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %} 
+ 

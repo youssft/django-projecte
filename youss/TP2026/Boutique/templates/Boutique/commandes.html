@@ -1,0 +1,27 @@
+{% extends "Boutique/base.html" %}
+
+{% block content %}
+
+<h2>Historique des Commandes</h2>
+<a href="{% url 'ajouter_commande' %}" style="background:green; color:white; padding:10px; text-decoration:none;">+ Ajouter Commande</a>
+<br><br>
+{% for com in commandes %}
+
+<div style = "border: 1px solid #333;margin-bottom: 20px;padding: 10px;">
+    <h3>Commande n° {{ com.ncom }} -Client : {{ com.client.nom }}</h3>
+
+    <p> Articles dans cette comande :</p>
+    <ul>
+        {% for ligne in com.lignes.all %}
+          <li>{{ ligne.produit.libelle}}(Qte :{{ ligne.qcom }})</li>
+        {% empty %}
+          <li>Aucun article enregistre .</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'update' 1 com.ncom 0 %}">✏️ Modifier2</a>
+    <a href="{% url 'delete' 1 com.ncom 0 %}">🗑️ Supprimer2</a>
+</div>
+{% endfor %}
+
+{% endblock %}

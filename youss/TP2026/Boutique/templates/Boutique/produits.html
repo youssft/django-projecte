@@ -1,0 +1,18 @@
+{% extends 'Boutique/base.html' %}
+{% block content %}
+<h2>Stock Produits</h2>
+<a href="{% url 'ajouter_produit' %}" style="background: green; color: white; padding: 10px; text-decoration: none;">+ Ajouter Produit</a>
+<br><br>
+<ul>
+    {% for p in produits %}
+    <li>
+        {{ p.libelle | capfirst }}
+        <small>(Slug : {{ p.libelle | slugify }})</small>
+        - <strong>Stock : {{ p.qstock }}</strong>
+        <a href="{% url 'update' 3 p.npro 0 %}">✏️ Modifier 2</a> |
+        <a href="{% url 'delete' 3 p.npro 0 %}" style="color: red;">🗑️ Supprimer 2</a>
+        
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

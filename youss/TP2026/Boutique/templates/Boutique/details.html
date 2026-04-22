@@ -1,0 +1,33 @@
+{% extends 'Boutique/base.html' %}
+
+{% block content %}
+<h2>Liste Simple des Détails</h2>
+<a href="{% url 'ajouter_detail' %}" style="background:green; color:white; padding:10px; text-decoration:none;">+ Ajouter Détail</a>
+<br><br>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>N° Commande</th>
+      <th>Réf Produit</th>
+      <th>Quantité</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for d in details %}
+    <tr>
+      <td>Command n° {{ d.commande.ncom }}du{{d.commande.datecom | date:"d/m/Y" }}</td>
+      <td>{{d.produit.dlibelle}}</td>
+      <td style="text-align: center;">{{ d.qcom }}</td>
+      <td>Client de : {{ d.commande.clieint.localite }}</td>
+
+        <td>
+          <a href="{% url 'update' 2 d.commande_id d.produit_id %}">✏️ Modifier</a> |
+          <a href="{% url 'delete' 2 d.commande_id d.produit_id %}">🗑️ Supprimer</a>
+        </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

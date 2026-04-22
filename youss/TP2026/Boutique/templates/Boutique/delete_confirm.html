@@ -1,0 +1,12 @@
+{% extends 'Boutique/base.html' %}
+{% block content %}
+<h2>Conirmation de suppression </h2>
+<p>Etes vous sur de vouloir supprimer {{type}}:<strong>{{objet}}</strong></p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit" style="background: red; color: white ;">Confirmer la suppression</button>
+    <a href="javascript:history.back()">Annuler</a>
+
+</form>
+{% endblock %}
